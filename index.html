@@ -77,7 +77,7 @@
     background: var(--card); border-radius: var(--radius); padding: 8px;
     display: grid; gap: 10px;
   }
-  .step-text { padding: 8px 0 0; }
+  .step-text { padding: 8px 0 0; font-size: 16px; line-height: 28px; }
   .step h2 {
     margin: 0 0 16px; font-family: var(--font-title); font-weight: 700;
     font-size: 21px; line-height: 34px; color: var(--ink);
@@ -87,7 +87,7 @@
   .step .todo { color: var(--muted); }
 
   .howto { list-style: none; counter-reset: howto; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
-  .howto li { counter-increment: howto; position: relative; padding-left: 28px; line-height: 30px; }
+  .howto li { counter-increment: howto; position: relative; padding-left: 24px; line-height: 28px; }
   .howto li::before {
     content: counter(howto) "."; position: absolute; left: 0; top: 0;
     color: var(--ink); font-variant-numeric: tabular-nums;
@@ -104,10 +104,10 @@
   .ref:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
   .notes { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-  .notes li { position: relative; padding-left: 22px; line-height: 30px; }
-  .notes li::before { content: ""; position: absolute; left: 4px; top: 12px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+  .notes li { position: relative; padding-left: 22px; line-height: 28px; }
+  .notes li::before { content: ""; position: absolute; left: 4px; top: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
 
-  .tip { margin-top: 20px; font-size: 17px; line-height: 30px; }
+  .tip { margin-top: 20px; font-size: 16px; line-height: 28px; }
   .tip strong { display: block; font-family: var(--font-title); font-size: 17px; margin-bottom: 4px; color: var(--ink); }
   .tip ul { margin: 0; padding-left: 1.2em; }
   .tip li + li { margin-top: 4px; }
@@ -119,9 +119,9 @@
   }
   .blk-title + .howto { margin-top: 0; }
   .subs { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
-  .subs li { counter-increment: none; padding-left: 18px; position: relative; line-height: 30px; }
+  .subs li { counter-increment: none; padding-left: 18px; position: relative; line-height: 28px; }
   .subs li::before {
-    content: ""; position: absolute; left: 2px; top: 12px; width: 6px; height: 6px; border-radius: 50%;
+    content: ""; position: absolute; left: 2px; top: 11px; width: 6px; height: 6px; border-radius: 50%;
     background: var(--ink);
   }
   .inline-media { display: grid; gap: 8px; margin-top: 12px; }
@@ -131,7 +131,7 @@
   .subsec .blk-title {
     margin-bottom: 8px; font-size: 22px; color: var(--ink);
   }
-  .subsec p { line-height: 30px; }
+  .subsec p { line-height: 28px; }
   .subsec p + p { margin-top: 8px; }
   .closing { margin-top: 20px; text-align: center; color: var(--muted); font-size: 16px; line-height: 28px; }
 

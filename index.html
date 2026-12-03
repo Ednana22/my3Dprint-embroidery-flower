@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>刺繡花掛飾教學</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #e6e5dd;
+    --card: #ffffff;
+    --ink: #474040;
+    --ink-soft: #615959;
+    --muted: #8a8280;
+    --accent: #8c9a6e;
+    --line: #d9d7cd;
+    --overlay: rgba(28, 25, 24, .94);
+    --radius-lg: 10px;
+    --radius: 7px;
+    --font-title: "jf-jinxuan", "jf-jinxuan-3.1", "Noto Sans TC", "PingFang TC", sans-serif;
+    --font-body: "jf-openhuninn-2.1", "jf-openhuninn-2.0", "jf-openhuninn-1.1", "Noto Sans TC", "PingFang TC", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #23211f; --card: #2e2b29; --ink: #ece7e1; --ink-soft: #d6cfc8;
+      --muted: #a39b95; --line: #3d3936;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #23211f; --card: #2e2b29; --ink: #ece7e1; --ink-soft: #d6cfc8;
+    --muted: #a39b95; --line: #3d3936;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 19px;
+    line-height: 34px;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, video { display: block; max-width: 100%; }
+
+  .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 40px 16px 64px; }
+
+  /* ---------- Header ---------- */
+  .masthead { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+  .masthead .logo { width: 88px; height: 16px; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .masthead .logo { filter: invert(.9); } }
+  :root[data-theme="dark"] .masthead .logo { filter: invert(.9); }
+  .masthead h1 {
+    margin: 0; font-family: var(--font-title); font-weight: 500;
+    font-size: 26px; line-height: 1.3; letter-spacing: .25em; color: var(--ink-soft);
+    padding-left: .25em; /* balance trailing letter-spacing */
+  }
+
+  /* ---------- Intro ---------- */
+  .intro { display: grid; gap: 35px; margin-top: 35px; }
+  .hero {
+    padding: 0; border: 0; background: none; cursor: zoom-in;
+    border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 368 / 419;
+    width: 100%;
+  }
+  .hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 63%; transition: transform .5s ease; }
+  .hero:hover img { transform: scale(1.02); }
+  .intro-text p { margin: 0; }
+  .intro-text p + p { margin-top: 34px; }
+
+  /* ---------- Steps ---------- */
+  .steps { list-style: none; margin: 48px 0 0; padding: 0; display: grid; gap: 35px; }
+  .step {
+    background: var(--card); border-radius: var(--radius); padding: 8px;
+    display: grid; gap: 10px;
+  }
+  .step-text { padding: 8px 0 0; }
+  .step h2 {
+    margin: 0 0 16px; font-family: var(--font-title); font-weight: 700;
+    font-size: 21px; line-height: 34px; color: var(--ink);
+  }
+  .step h2 .num { margin-right: .4em; }
+  .step p { margin: 0; }
+  .step .todo { color: var(--muted); }
+
+  .howto { list-style: none; counter-reset: howto; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
+  .howto li { counter-increment: howto; position: relative; padding-left: 28px; line-height: 30px; }
+  .howto li::before {
+    content: counter(howto) "."; position: absolute; left: 0; top: 0;
+    color: var(--ink); font-variant-numeric: tabular-nums;
+  }
+  .ref {
+    display: flex; width: fit-content; align-items: center; gap: 6px; margin-top: 6px;
+    padding: 4px 12px 4px 8px; border-radius: 999px; border: 1px solid var(--line);
+    color: var(--ink-soft); text-decoration: none; font-size: 15px; line-height: 24px;
+    transition: background .2s, border-color .2s;
+  }
+  .ref svg { width: 16px; height: 16px; color: var(--accent); flex: none; }
+  .ref::after { content: "↗"; font-size: 13px; color: var(--muted); }
+  .ref:hover { background: var(--bg); border-color: var(--accent); }
+  .ref:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .notes { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .notes li { position: relative; padding-left: 22px; line-height: 30px; }
+  .notes li::before { content: ""; position: absolute; left: 4px; top: 12px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+
+  .tip { margin-top: 20px; font-size: 17px; line-height: 30px; }
+  .tip strong { display: block; font-family: var(--font-title); font-size: 17px; margin-bottom: 4px; color: var(--ink); }
+  .tip ul { margin: 0; padding-left: 1.2em; }
+  .tip li + li { margin-top: 4px; }
+
+  .step-text > p + p { margin-top: 12px; }
+  .blk-title {
+    margin: 22px 0 10px; font-family: var(--font-title); font-weight: 700;
+    font-size: 17px; line-height: 1.5; color: var(--ink-soft); letter-spacing: .04em;
+  }
+  .blk-title + .howto { margin-top: 0; }
+  .subs { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+  .subs li { counter-increment: none; padding-left: 18px; position: relative; line-height: 30px; }
+  .subs li::before {
+    content: ""; position: absolute; left: 2px; top: 12px; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--ink);
+  }
+  .inline-media { display: grid; gap: 8px; margin-top: 12px; }
+  .inline-media.multi { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .inline-media.multi .badge { display: none; }
+  .subsec { margin-top: 4px; }
+  .subsec .blk-title {
+    margin-bottom: 8px; font-size: 22px; color: var(--ink);
+  }
+  .subsec p { line-height: 30px; }
+  .subsec p + p { margin-top: 8px; }
+  .closing { margin-top: 20px; text-align: center; color: var(--muted); font-size: 16px; line-height: 28px; }
+
+  .media { display: grid; gap: 8px; }
+  .media.multi { grid-template-columns: repeat(2, 1fr); }
+  .thumb {
+    position: relative; padding: 0; border: 0; background: var(--line); cursor: zoom-in;
+    width: 100%; aspect-ratio: 352 / 284; overflow: hidden; border-radius: 4px;
+  }
+  .thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 58%); transition: transform .5s ease; }
+  .thumb:hover img, .thumb:hover video { transform: scale(1.03); }
+  .thumb .badge {
+    position: absolute; right: 8px; bottom: 8px; display: flex; align-items: center; gap: 4px;
+    padding: 4px 9px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff;
+    font-size: 13px; line-height: 1.2; pointer-events: none;
+  }
+  .thumb .play {
+    position: absolute; inset: 0; margin: auto; width: 56px; height: 56px; border-radius: 50%;
+    background: rgba(255,255,255,.88); display: grid; place-items: center; pointer-events: none;
+  }
+  .thumb .play::after {
+    content: ""; margin-left: 4px; border-style: solid; border-width: 10px 0 10px 16px;
+    border-color: transparent transparent transparent #474040;
+  }
+  .thumb:focus-visible, .hero:focus-visible, .lb button:focus-visible {
+    outline: 3px solid var(--accent); outline-offset: 2px;
+  }
+
+  .outro { margin: 56px 0 0; text-align: left; color: var(--ink-soft); }
+  .outro p { margin: 0; }
+  .outro-wish { margin-top: 28px !important; font-family: var(--font-title); font-weight: 500; color: var(--ink); letter-spacing: .03em; }
+  .outro-sign { margin-top: 20px !important; font-size: 16px; color: var(--muted); letter-spacing: .1em; }
+
+  /* ---------- Desktop ---------- */
+  @media (min-width: 860px) {
+    .wrap { padding-top: 64px; }
+    .masthead h1 { font-size: 32px; }
+    .intro { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 56px; margin-top: 48px; }
+    .steps { gap: 28px; margin-top: 64px; }
+    .step { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px; padding: 16px; align-items: start; }
+    .step-text { padding: 12px 0 0 12px; }
+    .step h2 { font-size: 23px; }
+  }
+
+  /* ---------- Lightbox ---------- */
+  .lb {
+    position: fixed; inset: 0; z-index: 100; background: var(--overlay);
+    display: none; flex-direction: column; color: #fff;
+    touch-action: none;
+  }
+  .lb.open { display: flex; }
+  .lb-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 12px; font-size: 15px; line-height: 1.4;
+  }
+  .lb-cap { opacity: .85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lb-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .lb-stage img {
+    max-width: 100%; max-height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none;
+    transform-origin: 0 0; cursor: zoom-in; will-change: transform;
+  }
+  .lb-stage img.zoomed { cursor: grab; }
+  .lb-stage video { max-width: 100%; max-height: 100%; }
+  .lb button {
+    border: 0; background: rgba(255,255,255,.12); color: #fff; cursor: pointer;
+    width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  }
+  .lb button:hover { background: rgba(255,255,255,.22); }
+  .lb button svg { width: 22px; height: 22px; }
+  .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; }
+  .lb-prev { left: 12px; } .lb-next { right: 12px; }
+  .lb-hint { text-align: center; font-size: 13px; opacity: .6; padding: 8px 12px 14px; line-height: 1.4; }
+  @media (max-width: 600px) { .lb-nav { display: none !important; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <img class="logo" src="images/logo.svg" alt="小刺 wei">
+    <h1>代表色系刺繡花掛飾</h1>
+  </header>
+
+  <section class="intro">
+    <button class="hero" type="button" data-src="images/hero.jpg" data-type="image" data-caption="代表色系刺繡花掛飾 完成品">
+      <img src="images/hero.jpg" alt="兩個完成的刺繡花掛飾，掛在綠色植物前">
+    </button>
+    <div class="intro-text">
+      <p>Hello 我是 Edna，謝謝你一起參與這堂刺繡花掛飾<br>
+        這幅是我最新設計，非常簡單好上手的異材質創作<br>
+        也是我自己第一次挑戰 3D 列印結合刺繡✨</p>
+      <p>在開始創作之前，想邀請你想一想<br>
+        你想為誰設計這一朵花？<br>
+        如果這是一朵送給自己的花<br>
+        試著回想今年所經歷的大小事情<br>
+        每一段回憶、每一種情緒、每一次成長<br>
+        都可以成為花朵中的一條花脈</p>
+      <p>希望帶給你在生活中一點留白與寧靜 🤍</p>
+    </div>
+  </section>
+
+
+  <ol class="steps" id="steps"></ol>
+
+  <footer class="outro">
+    <p>恭喜你完成了這朵承載著色彩與回憶的花<br>
+      你可以將它掛在聖誕樹上、生活中的某個角落，或送給創作時心中所想念的那個人<br>
+      也期待看見你獨一無二的色彩與創作，歡迎和 小刺wei 分享你的作品！🙌🏻</p>
+    <p class="outro-wish">Merry Christmas &amp; Happy New Year!<br>
+      願我們在新的一年，繼續以自己喜歡的方式綻放</p>
+    <p class="outro-sign">小刺wei Edna</p>
+  </footer>
+</main>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="放大檢視">
+  <div class="lb-top">
+    <span class="lb-cap" id="lbCap"></span>
+    <button type="button" id="lbClose" aria-label="關閉">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="上一張">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="下一張">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <div class="lb-hint" id="lbHint"></div>
+</div>
+
+<script>
+/* ============================================================
+   步驟內容：之後只要改這裡
+   每一步 = { title, blocks: [...], media: [...] }
+   blocks 可用：
+     { p: "一段文字" }
+     { ol: [ { text, link: { label, url }, subs: ["…"] } ], title: "選填小標" }
+     { ul: ["…", "…"], title: "選填小標" }
+     { sub: "小標", paras: ["…", "…"] }
+     { tip: "內容", label: "小提醒" }
+     { note: "結尾的輕聲提醒" }
+   media 可放多個：
+     { type: "image", src: "images/xxx.jpg", alt: "說明", pos: "50% 58%" }
+     { type: "video", src: "videos/xxx.mp4", poster: "images/xxx.jpg" }
+   pos = 縮圖裁切焦點（選填）
+   ============================================================ */
+
+const STEPS = [
+  {
+    title: "修整 3D 列印花瓣",
+    blocks: [
+      { p: "取出材料包中的兩片 3D 列印花瓣，使用剪刀仔細修整花瓣邊緣多餘的細絲及毛邊，確認每一處邊緣都已修整乾淨，避免在後續刺繡的過程中勾到繡線" },
+    ],
+    media: [{ type: "image", src: "images/step01.jpg", alt: "修整 3D 列印花瓣" }]
+  },
+  {
+    title: "比對花瓣的位置",
+    blocks: [
+      { p: "將兩片 3D 列印花瓣試著調整花瓣的位置與角度，找到自己喜歡的構圖，記住位置就好先不要繡上去" },
+    ],
+    media: [{ type: "image", src: "images/step02.jpg", alt: "比對花瓣的位置" }]
+  },
+  {
+    title: "以色彩繡出花脈",
+    blocks: [
+      { p: "取出繡線，挑選能夠代表自己或心中那個人的色彩，開始設計花脈" },
+      { ol: [
+        { text: "找出第一個想繡的顏色" },
+        { text: "使用兩股繡線", link: { label: "分繡線方法", url: "https://www.instagram.com/reel/DYkCmWzygqK/" } },
+        { text: "將兩股線放入不需穿針的懶人針", link: { label: "懶人針用法", url: "https://www.instagram.com/reel/DQs0OSvEuIu/" } },
+        { text: "將線對折並打結", link: { label: "起針打結方法", url: "https://www.instagram.com/p/DcYhDwPSC_l/" } },
+        { text: "以花心為起點，讓花脈自然地向外延伸", subs: [
+          "先繡第一針，第二針從第一針尾端稍微往前的位置出針，使兩針之間有一小段重疊",
+          "自由調整每一條花脈的長度、彎度及方向",
+        ], imgs: [1, 2, 3].map(i => ({ src: `images/step03-overlap-${i}.jpg`, alt: `兩針之間重疊的繡法 ${i}/3` })) },
+        { text: "每一條花脈都需要獨立打結", subs: [
+          "因為紗是半透明的，要避免背面凌亂的痕跡影響視覺",
+        ], imgs: [{ src: "images/step03-knot.jpg", alt: "每一條花脈獨立打結" }] },
+        { text: "將不同色彩分布於各個花瓣區域，讓整朵花呈現自然的色彩變化", subs: [
+          "花脈不需要填滿所有空間，適度留白也能保留花朵的輕盈感",
+        ] },
+      ] },
+      { tip: "一開始的兩朵 3D 列印花瓣就像一層半透明的遮罩，會柔化底下的繡線色彩，預計被花瓣覆蓋的花脈，可以選擇較鮮明或飽和的色彩，讓花瓣疊加後仍能看見底下的色彩層次", label: "配色小技巧" },
+    ],
+    media: [{ type: "image", src: "images/step03.jpg", alt: "以色彩繡出花脈" }]
+  },
+  {
+    title: "縫合 3D 列印花瓣",
+    blocks: [
+      { p: "完成花脈刺繡後，將兩片 3D 列印花瓣放回預先規劃的位置，準備將花瓣固定於繡面上。" },
+      { title: "縫合方式", ol: [
+        { text: "可凹折 3D 列印花瓣讓花瓣呈現舞動感，如果有斷掉沒關係是看不出來的", imgs: [{ src: "images/step04-bend.jpg", alt: "凹折 3D 列印花瓣" }] },
+        { text: "使用懶人針＋單股車線" },
+        { text: "沿著花瓣的骨架靠近中心做定位，花瓣邊緣不需要完全縫死" },
+        { text: "依序完成兩片花瓣的固定" },
+      ] },
+      { label: "小提醒", tip: [
+        "車線只需要使用一股，讓縫線盡可能貼緊在花瓣的骨架邊緣",
+        "請沿著花瓣骨架縫合，避免將車線繡在花瓣的蕾絲網狀區域",
+      ] },
+    ],
+    media: [{ type: "image", src: "images/step04.jpg", alt: "縫合 3D 列印花瓣" }]
+  },
+  {
+    title: "以珠飾點綴花朵",
+    blocks: [
+      { p: "接下來，透過不同大小、形狀及光澤的珠飾，為花朵增加立體感與細節。" },
+      { sub: "花心｜大顆珠飾", paras: [
+        "花心可以使用較大顆的珠飾，搭配懶人針進行堆疊",
+        "自由組合不同色彩及大小的珠子，讓花心呈現自然聚集的立體感",
+      ] },
+      { sub: "花脈與花瓣｜細長管珠", paras: [
+        "將管珠散落於花脈之間、花瓣邊緣，或沿著部分花脈的方向排列，讓光澤自然地由花心向外延伸",
+        "珠飾不需要平均分布，可以有疏有密，也可以保留一些沒有珠飾的空間",
+        "這個步驟沒有固定的排列方式，請依照自己的喜好創作",
+      ] },
+      { label: "小提醒", tip: "管珠的孔徑較小，請使用材料包中最細的繡針，避免繡針卡在珠孔中" },
+    ],
+    media: [{ type: "image", src: "images/step05-v2.jpg", alt: "以珠飾點綴花朵" }]
+  },
+  {
+    title: "修剪繡框邊緣",
+    blocks: [
+      { p: "確認所有刺繡、花瓣及珠飾皆已固定，並完成背面的收線後，即可進行繡框的收邊" },
+      { p: "將剪刀與繡框保持平行，沿著繡框外緣，將多餘的蕾絲底布平整地剪除，盡可能修剪至貼近繡框的位置" },
+      { label: "小提醒", tip: "修剪前請先確認繡框已鎖緊，布面維持平整，避免修剪後底布鬆脫" },
+    ],
+    media: [{ type: "image", src: "images/step06.jpg", alt: "修剪繡框邊緣" }]
+  },
+  {
+    title: "綁上緞帶",
+    blocks: [
+      { p: "將緞帶穿過繡框上方的螺絲處，綁上自己喜歡的蝴蝶結或單結" },
+      { p: "調整緞帶的方向與長度，完成專屬於你的花朵吊飾" },
+    ],
+    media: [{ type: "image", src: "images/step07.jpg", alt: "綁上緞帶" }]
+  },
+];
+
+/* ---------- Render ---------- */
+const pad = n => String(n).padStart(2, "0");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+const refLink = l => `<a class="ref" href="${esc(l.url)}" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>${esc(l.label)}</a>`;
+const blockTitle = t => t ? `<h3 class="blk-title">${esc(t)}</h3>` : "";
+
+function renderBlock(b) {
+  if (b.p) return `<p>${esc(b.p)}</p>`;
+  if (b.ol) return blockTitle(b.title) + `<ol class="howto">${b.ol.map(it =>
+    `<li>${esc(it.text)}${it.link ? refLink(it.link) : ""}${it.subs
+      ? `<ul class="subs">${it.subs.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}${it.imgs
+      ? `<div class="inline-media${it.imgs.length > 1 ? " multi" : ""}">${it.imgs.map(im =>
+          `<button class="thumb" type="button" data-type="image" data-src="${esc(im.src)}" data-caption="${esc(it.text)}" aria-label="放大圖片：${esc(im.alt || it.text)}">
+             <img src="${esc(im.src)}" alt="${esc(im.alt || "")}" loading="lazy"><span class="badge">點擊放大</span></button>`).join("")}</div>` : ""}</li>`).join("")}</ol>`;
+  if (b.ul) return blockTitle(b.title) + `<ul class="notes">${b.ul.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
+  if (b.sub) return `<section class="subsec"><h3 class="blk-title">${esc(b.sub)}</h3>${b.paras.map(t => `<p>${esc(t)}</p>`).join("")}</section>`;
+  if (b.tip) return `<aside class="tip"><strong>💡${esc(b.label || "小提醒")}</strong>${Array.isArray(b.tip)
+    ? `<ul>${b.tip.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : esc(b.tip)}</aside>`;
+  if (b.note) return `<p class="closing">${esc(b.note)}</p>`;
+  return "";
+}
+
+
+document.getElementById("steps").innerHTML = STEPS.map((s, i) => {
+  const n = i + 1;
+  const thumbs = s.media.map(m => {
+    const cap = `STEP ${pad(n)} ${s.title}`;
+    const pos = m.pos ? ` style="--pos:${esc(m.pos)}"` : "";
+    if (m.type === "video") {
+      return `<button class="thumb" type="button" data-type="video" data-src="${esc(m.src)}" data-poster="${esc(m.poster || "")}" data-caption="${esc(cap)}" aria-label="播放影片：${esc(cap)}"${pos}>
+        ${m.poster ? `<img src="${esc(m.poster)}" alt="" loading="lazy">` : `<video src="${esc(m.src)}#t=0.1" muted playsinline preload="metadata"></video>`}
+        <span class="play"></span><span class="badge">影片</span></button>`;
+    }
+    return `<button class="thumb" type="button" data-type="image" data-src="${esc(m.src)}" data-caption="${esc(cap)}" aria-label="放大圖片：${esc(m.alt || cap)}"${pos}>
+      <img src="${esc(m.src)}" alt="${esc(m.alt || "")}" loading="lazy">
+      <span class="badge">點擊放大</span></button>`;
+  }).join("");
+  return `<li class="step" id="step-${n}">
+    <div class="step-text">
+      <h2><span class="num">STEP ${pad(n)}</span>${esc(s.title)}</h2>
+      ${s.blocks.map(renderBlock).join("")}
+    </div>
+    <div class="media${s.media.length > 1 ? " multi" : ""}">${thumbs}</div>
+  </li>`;
+}).join("");
+
+
+/* ---------- Lightbox ---------- */
+const lb = document.getElementById("lb");
+const stage = document.getElementById("lbStage");
+const cap = document.getElementById("lbCap");
+const hint = document.getElementById("lbHint");
+const prevBtn = document.getElementById("lbPrev");
+const nextBtn = document.getElementById("lbNext");
+const items = [...document.querySelectorAll("[data-src][data-type]")];
+let idx = 0, mediaEl = null, lastFocus = null;
+
+// zoom/pan state
+let scale = 1, tx = 0, ty = 0;
+const pointers = new Map();
+let pinchStart = null, panStart = null, moved = false, swipeStart = null;
+
+function applyT() {
+  if (!mediaEl || mediaEl.tagName !== "IMG") return;
+  mediaEl.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+  mediaEl.classList.toggle("zoomed", scale > 1);
+}
+function resetT() { scale = 1; tx = 0; ty = 0; if (mediaEl) { mediaEl.style.transformOrigin = "0 0"; applyT(); } }
+
+function clamp() {
+  if (!mediaEl || scale <= 1) { tx = 0; ty = 0; scale = Math.max(1, scale); return; }
+  const w = mediaEl.offsetWidth, h = mediaEl.offsetHeight;
+  const sw = stage.clientWidth, sh = stage.clientHeight;
+  // image box origin relative to stage
+  const ox = (sw - w) / 2, oy = (sh - h) / 2;
+  const W = w * scale, H = h * scale;
+  const minX = W > sw ? sw - W - ox : (sw - W) / 2 - ox, maxX = W > sw ? -ox : (sw - W) / 2 - ox;
+  const minY = H > sh ? sh - H - oy : (sh - H) / 2 - oy, maxY = H > sh ? -oy : (sh - H) / 2 - oy;
+  tx = Math.min(maxX, Math.max(minX, tx));
+  ty = Math.min(maxY, Math.max(minY, ty));
+}
+
+// zoom around a point given in stage coordinates
+function zoomAt(newScale, px, py) {
+  newScale = Math.min(5, Math.max(1, newScale));
+  const w = mediaEl.offsetWidth, h = mediaEl.offsetHeight;
+  const ox = (stage.clientWidth - w) / 2, oy = (stage.clientHeight - h) / 2;
+  // point in image-local (unscaled) coords
+  const lx = (px - ox - tx) / scale, ly = (py - oy - ty) / scale;
+  scale = newScale;
+  tx = px - ox - lx * scale;
+  ty = py - oy - ly * scale;
+  clamp(); applyT();
+}
+
+function stagePt(e) { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+
+function show(i) {
+  idx = (i + items.length) % items.length;
+  const it = items[idx];
+  if (mediaEl) { if (mediaEl.tagName === "VIDEO") mediaEl.pause(); mediaEl.remove(); }
+  if (it.dataset.type === "video") {
+    mediaEl = document.createElement("video");
+    mediaEl.src = it.dataset.src;
+    if (it.dataset.poster) mediaEl.poster = it.dataset.poster;
+    mediaEl.controls = true; mediaEl.playsInline = true; mediaEl.autoplay = true;
+    hint.textContent = "左右滑動或使用 ← → 切換";
+  } else {
+    mediaEl = document.createElement("img");
+    mediaEl.src = it.dataset.src;
+    mediaEl.alt = it.querySelector("img")?.alt || "";
+    mediaEl.draggable = false;
+    hint.textContent = matchMedia("(pointer: coarse)").matches
+      ? "雙指縮放・點兩下放大・左右滑動切換"
+      : "點擊放大・滾輪縮放・拖曳移動・← → 切換";
+  }
+  stage.insertBefore(mediaEl, prevBtn);
+  cap.textContent = `${it.dataset.caption}　(${idx + 1}/${items.length})`;
+  resetT();
+}
+
+function open(i) {
+  lastFocus = document.activeElement;
+  lb.classList.add("open");
+  document.body.style.overflow = "hidden";
+  show(i);
+  document.getElementById("lbClose").focus();
+}
+function close() {
+  lb.classList.remove("open");
+  document.body.style.overflow = "";
+  if (mediaEl) { if (mediaEl.tagName === "VIDEO") mediaEl.pause(); mediaEl.remove(); mediaEl = null; }
+  lastFocus?.focus();
+}
+
+items.forEach((el, i) => el.addEventListener("click", () => open(i)));
+document.getElementById("lbClose").addEventListener("click", close);
+prevBtn.addEventListener("click", () => show(idx - 1));
+nextBtn.addEventListener("click", () => show(idx + 1));
+
+document.addEventListener("keydown", e => {
+  if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") close();
+  else if (e.key === "ArrowLeft") show(idx - 1);
+  else if (e.key === "ArrowRight") show(idx + 1);
+  else if (e.key === "Tab") { // simple focus trap
+    const f = [...lb.querySelectorAll("button, video")].filter(x => x.offsetParent);
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
+// click backdrop to close (only when not zoomed and not on media)
+stage.addEventListener("click", e => {
+  if (e.target === stage && scale === 1 && !moved && !downOnImg) close();
+});
+
+// wheel zoom (desktop)
+stage.addEventListener("wheel", e => {
+  if (!mediaEl || mediaEl.tagName !== "IMG") return;
+  e.preventDefault();
+  const [px, py] = stagePt(e);
+  zoomAt(scale * Math.exp(-e.deltaY * 0.0015), px, py);
+}, { passive: false });
+
+// pointer: pan / pinch / swipe / tap-to-zoom
+let lastTap = 0, downOnImg = false;
+stage.addEventListener("pointerdown", e => {
+  if (!mediaEl || e.target.closest("button")) return;
+  if (mediaEl.tagName === "VIDEO" && e.target === mediaEl) return; // let video controls work
+  if (pointers.size === 0) downOnImg = e.target === mediaEl && mediaEl.tagName === "IMG";
+  stage.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, stagePt(e));
+  moved = false;
+  if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()];
+    pinchStart = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), s: scale };
+    panStart = null; swipeStart = null;
+  } else if (pointers.size === 1) {
+    const [x, y] = stagePt(e);
+    panStart = { x, y, tx, ty };
+    swipeStart = { x, y, t: Date.now() };
+  }
+});
+stage.addEventListener("pointermove", e => {
+  if (!pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId, stagePt(e));
+  if (pointers.size === 2 && pinchStart && mediaEl.tagName === "IMG") {
+    const [a, b] = [...pointers.values()];
+    const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    zoomAt(pinchStart.s * d / pinchStart.d, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+    moved = true;
+  } else if (pointers.size === 1 && panStart) {
+    const [x, y] = stagePt(e);
+    if (Math.abs(x - panStart.x) + Math.abs(y - panStart.y) > 6) moved = true;
+    if (scale > 1) { tx = panStart.tx + (x - panStart.x); ty = panStart.ty + (y - panStart.y); clamp(); applyT(); }
+  }
+});
+function endPointer(e) {
+  if (!pointers.has(e.pointerId)) return;
+  const [x, y] = pointers.get(e.pointerId);
+  pointers.delete(e.pointerId);
+  if (pointers.size < 2) pinchStart = null;
+  if (pointers.size > 0) return;
+
+  // swipe to navigate when not zoomed
+  if (swipeStart && scale === 1) {
+    const dx = x - swipeStart.x, dy = y - swipeStart.y;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - swipeStart.t < 600) {
+      show(idx + (dx < 0 ? 1 : -1)); swipeStart = null; return;
+    }
+    if (dy > 110 && Math.abs(dy) > Math.abs(dx) * 1.5) { close(); return; } // swipe down to close
+  }
+  // tap on image: toggle zoom (single click on mouse, double-tap on touch)
+  if (!moved && mediaEl && mediaEl.tagName === "IMG" && (downOnImg || scale > 1)) {
+    const touch = e.pointerType === "touch";
+    const now = Date.now();
+    if (!touch || now - lastTap < 300) {
+      if (scale > 1) { resetT(); } else { zoomAt(2.5, x, y); }
+      lastTap = 0;
+    } else lastTap = now;
+  }
+  swipeStart = null; panStart = null;
+}
+stage.addEventListener("pointerup", endPointer);
+stage.addEventListener("pointercancel", endPointer);
+window.addEventListener("resize", () => { if (lb.classList.contains("open")) resetT(); });
+</script>
+</body>
+</html>

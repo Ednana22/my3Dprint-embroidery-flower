@@ -374,7 +374,7 @@ const STEPS = [
       { p: "將緞帶穿過繡框上方的螺絲處，綁上自己喜歡的蝴蝶結或單結" },
       { p: "調整緞帶的方向與長度，完成專屬於你的花朵吊飾" },
     ],
-    media: [{ type: "image", src: "images/step07.jpg", alt: "綁上緞帶" }]
+    media: [{ type: "image", src: "images/step07-v2.jpg", alt: "綁上緞帶完成的兩個花朵吊飾", ratio: "706 / 808" }]
   },
 ];
 
@@ -407,7 +407,8 @@ document.getElementById("steps").innerHTML = STEPS.map((s, i) => {
   const n = i + 1;
   const thumbs = s.media.map(m => {
     const cap = `STEP ${pad(n)} ${s.title}`;
-    const pos = m.pos ? ` style="--pos:${esc(m.pos)}"` : "";
+    const css = (m.pos ? `--pos:${esc(m.pos)};` : "") + (m.ratio ? `aspect-ratio:${esc(m.ratio)};max-width:460px;` : "");
+    const pos = css ? ` style="${css}"` : "";
     if (m.type === "video") {
       return `<button class="thumb" type="button" data-type="video" data-src="${esc(m.src)}" data-poster="${esc(m.poster || "")}" data-caption="${esc(cap)}" aria-label="播放影片：${esc(cap)}"${pos}>
         ${m.poster ? `<img src="${esc(m.poster)}" alt="" loading="lazy">` : `<video src="${esc(m.src)}#t=0.1" muted playsinline preload="metadata"></video>`}
